@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aniket's 2-Year AI Engineer Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #1a1a24;
+    --border: rgba(255,255,255,0.06);
+    --border2: rgba(255,255,255,0.12);
+    --text: #e8e8f0;
+    --muted: #7a7a8c;
+    --accent1: #7c6af7;
+    --accent2: #4ecdc4;
+    --accent3: #f7c948;
+    --accent4: #f76c6c;
+    --accent5: #52e39a;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    padding: 2rem 1rem;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border2);
+  }
+
+  .header-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent2);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .header h1 {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+  }
+
+  .header h1 span { color: var(--accent1); }
+
+  .header-sub {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 1.5rem;
+  }
+
+  .meta-pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--border2);
+    color: var(--muted);
+  }
+
+  .meta-pill.highlight {
+    background: rgba(124,106,247,0.15);
+    border-color: rgba(124,106,247,0.4);
+    color: var(--accent1);
+  }
+
+  /* Phase container */
+  .phase {
+    margin-bottom: 2.5rem;
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 1.25rem;
+  }
+
+  .phase-badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 3px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .phase-title {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .phase-duration {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  /* Topic cards grid */
+  .topics-grid {
+    display: grid;
+    gap: 10px;
+  }
+
+  .topic-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    align-items: start;
+    transition: border-color 0.2s;
+  }
+
+  .topic-card:hover {
+    border-color: var(--border2);
+  }
+
+  .topic-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    padding-top: 2px;
+    min-width: 28px;
+  }
+
+  .topic-body {}
+
+  .topic-name {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+
+  .topic-from {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .topic-why {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .topic-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    border: 1px solid var(--border2);
+    color: var(--muted);
+  }
+
+  .importance-badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Phase color coding */
+  .p1 .phase-badge { background: rgba(124,106,247,0.15); color: var(--accent1); border: 1px solid rgba(124,106,247,0.3); }
+  .p1 .topic-card { border-left: 2px solid var(--accent1); }
+  .p1 .importance-badge.critical { background: rgba(124,106,247,0.2); color: var(--accent1); }
+
+  .p2 .phase-badge { background: rgba(78,205,196,0.15); color: var(--accent2); border: 1px solid rgba(78,205,196,0.3); }
+  .p2 .topic-card { border-left: 2px solid var(--accent2); }
+  .p2 .importance-badge.critical { background: rgba(78,205,196,0.2); color: var(--accent2); }
+
+  .p3 .phase-badge { background: rgba(247,201,72,0.15); color: var(--accent3); border: 1px solid rgba(247,201,72,0.3); }
+  .p3 .topic-card { border-left: 2px solid var(--accent3); }
+  .p3 .importance-badge.critical { background: rgba(247,201,72,0.2); color: var(--accent3); }
+
+  .p4 .phase-badge { background: rgba(82,227,154,0.15); color: var(--accent5); border: 1px solid rgba(82,227,154,0.3); }
+  .p4 .topic-card { border-left: 2px solid var(--accent5); }
+  .p4 .importance-badge.critical { background: rgba(82,227,154,0.2); color: var(--accent5); }
+
+  .importance-badge.important { background: rgba(255,255,255,0.06); color: var(--muted); }
+
+  /* Project blocks */
+  .project-block {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-top: 14px;
+  }
+
+  .project-block-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent3);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .project-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .project-item:last-child { border-bottom: none; }
+
+  .project-arrow {
+    font-family: var(--mono);
+    color: var(--accent3);
+    font-size: 13px;
+    padding-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .project-name {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .project-desc {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Salary target */
+  .salary-bar {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .salary-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .salary-value {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .salary-arrow {
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  /* Summary table */
+  .summary {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .summary-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent2);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+  }
+
+  .summary-stat {
+    background: var(--surface2);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .stat-value {
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .stat-sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* rule */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2rem 0;
+  }
+
+  /* footnote */
+  .footnote {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    line-height: 1.8;
+  }
+
+  .footnote span { color: var(--accent1); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-tag">// personalized_roadmap.md — generated for Aniket Mogal</div>
+    <h1>Your 2-Year Path to <span>AI Engineer</span></h1>
+    <div class="header-sub">Extracted from the 54-topic roadmap. Filtered for your goal: max pay, 2-year switch.</div>
+    <div class="header-meta">
+      <div class="meta-pill">Starting point: Django dev @ Amdocs</div>
+      <div class="meta-pill">Current CTC: ₹7.5 LPA</div>
+      <div class="meta-pill highlight">Target: ₹20–35 LPA in 24 months</div>
+      <div class="meta-pill">Topics selected: 20 of 54</div>
+    </div>
+  </div>
+
+
+  <!-- PHASE 1 -->
+  <div class="phase p1">
+    <div class="phase-header">
+      <div class="phase-badge">Phase 1</div>
+      <div class="phase-title">Python Backend Mastery</div>
+      <div class="phase-duration">Months 1–5</div>
+    </div>
+
+    <div class="topics-grid">
+
+      <div class="topic-card">
+        <div class="topic-num">#01</div>
+        <div class="topic-body">
+          <div class="topic-name">Python Fundamentals (Reading & Debugging)</div>
+          <div class="topic-from">Roadmap: Topic 1 — Month 1</div>
+          <div class="topic-why">You're writing Django code daily but you need to master reading complex codebases. The real skill is comprehension. Read FastAPI's source. Understand decorators, generators, context managers deeply.</div>
+          <div class="topic-tags">
+            <span class="tag">code reading</span>
+            <span class="tag">debugging</span>
+            <span class="tag">OOP</span>
+            <span class="tag">type hints</span>
+          </div>
+        </div>
+        <div class="importance-badge critical">Critical</div>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-num">#02</div>
+        <div class="topic-body">
+          <div class="topic-name">Git & Version Control</div>
+          <div class="topic-from">Roadmap: Topic 13 — Month 2.5</div>
+          <div class="topic-why">You need this for portfolio projects and open-source contributions. Branch → commit → PR → review → merge is universal at every company you'll interview at. Also essential for your GitHub profile.</div>
+          <div class="topic-tags">
+            <span class="tag">branching</span>
+            <span class="tag">PRs</span>
+            <span class="tag">GitHub</span>
+          </div>
+        </div>
+        <div class="importance-badge critical">Critical</div>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-num">#03</div>
+        <div class="topic-body">
+          <div class="topic-name">Docker Fundamentals</div>
+          <div class="topic-from">Roadmap: Topic 14 — Month 2.5</div>
+          <div class="topic-why">Every AI project you build needs to be deployed in a container. Without Docker, your portfolio projects exist only on your laptop. Build one solid ML API Dockerfile and you understand containerization forever.</div>
+          <div class="topic-tags">
+            <span class="tag">Dockerfile</span>
+            <span class="tag">docker-compose</span>
+            <span class="tag">deployment</span>
+          </div>
+        </div>
+        <div class="importance-badge critical">Critical</div>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-num">#04</div>
+        <div class="topic-body">
+          <div class="topic-name">FastAPI — Model Deployment Patterns</div>
+          <div class="topic-from">Roadmap: Topic 15 — Month 2.5</div>
+          <div class="topic-why">This is your core framework for the next 2 years. Async endpoints, Pydantic schemas, health checks, background tasks, streaming responses. Go deep on async Python here — it's what separates junior from senior AI engineers.</div>
+          <div class="topic-tags">
+            <span class="tag">async/await</span>
+            <span class="tag">Pydantic</span>
+            <span class="tag">REST APIs</span>
+            <span class="tag">streaming</span>
+          </div>
+        </div>
+        <div class="importance-badge critical">Critical</div>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-num">#05</div>
+        <div class="topic-body">
+          <div class="topic-name">Environment Management</div>
+          <div class="topic-from">Roadmap: Topic 16 — Month 2.5</div>
+          <div class="topic-why">Poetry + pinned deps + Docker = reproducible projects. Every portfolio project you share must be reproducible by anyone who clones it. This is a basic professionalism signal to senior engineers reviewing your work.</div>
+          <div class="topic-tags">
+            <span class="tag">Poetry</span>
+            <span class="tag">venv</span>
+            <span class="tag">requirements</span>
+          </div>
+        </div>
+        <div class="importance-badge important">Important</div>
+      </div>
+
+    </div>
+
+    <div class="project-block">
+      <div class="project-block-label">// Phase 1 Projects — Build These</div>
+      <div class="project-item">
+        <div class="project-arrow">→</div>
+        <div>
+          <div class="project-name">Todo REST API with FastAPI + PostgreSQL + Docker</div>
+          <div class="project-desc">Full CRUD, JWT auth, SQLAlchemy, Dockerized. ~1 weekend. Proves you can build and ship a real backend.</div>
+        </div>
+      </div>
+      <div class="project-item">
+        <div class="project-arrow">→</div>
+        <div>
+          <div class="project-name">STATFORGE — Valorant stats tracker (your planned project)</div>
+          <div class="project-desc">FastAPI backend + Henrik-3 API + PostgreSQL. This is your portfolio centerpiece for Phase 1. Real API integration, real data, something you care about.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="salary-bar">
+      <div class="salary-label">After Phase 1 you become:</div>
+      <div class="salary-value" style="color: var(--accent1);">Hireable Python Backend Developer</div>
+      <div class="salary-arrow">→</div>
+      <div class="salary-value">₹10–14 LPA</div>
+      <div class="salary-label">(but don't switch yet — keep going)</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- PHASE 2 -->
+  <div class="phase p2">
+    <div class="phase-header">
+      <div class="phase-badge">Phase 2</div>
+      <div class="phase-title">AI Foundations — Just Enough Theory</div>
+      <div class="phase-duration">Months 6–9</div>
+    </div>
+
+    <div class="topics-grid">
+
+      <div class="topic-card">
+        <div class="topic-num">#06</div>
+        <div class="topic-body">
+          <div class="topic-name">Transformers — How LLMs Actually Work</div>
+          <div class="topic-from">Roadmap: Topic 22 — Month 3</div>
+          <div class="topic-why">You don't need to implement this from scratch. But you must understand self-attention, context windows, why LLMs hallucinate, and the cost implications of token length. Without this, you'll make expensive architectural mistakes.</div>
+          <div class="topic-tags">
+            <span class="tag">self-attention</span>
+            <span class="tag">context window</span>
+            <span class="tag">token limits</span>
+          </div>
+        </div>
+        <div class="importance-badge critical">Critical</div>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-num">#07</div>
+        <div class="topic-body">
+          <div class="topic-name">Embeddings</div>
+          <div class="topic-from">Roadmap: Topic 23 — Month 4</div>
+          <div class="topic-why">Embeddings are the bridge between text and math. You need this to understand RAG, semantic search, and vector databases. King - man + woman = queen is not a party trick — it shows you how meaning is encoded geometrically.</div>
+          <div class="topic-tags">
+            <span class="tag">Word2Vec</span>
+            <span class="tag">sentence embeddings</span>
+            <span class="tag">BERT</span>
+            <span class="tag">cosine similarity</span>
+          </div>
+        </div>
+        <div class="importance-badge critical">Critical</div>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-num">#08</div>
+        <div class="topic-body">
+          <div class="topic-name">Vector Databases</div>
+          <div class="topic-from">Roadmap: Topic 24 — Month 4</div>
+          <div class="topic-why">Every RAG system needs one. Understand HNSW vs IVF, recall@k vs latency tradeoff. Know when to use Pinecone (managed, production) vs ChromaDB (local, prototyping) vs Qdrant (self-hosted). This comes up in every AI engineer interview.</div>
+          <div class="topic-tags">
+            <span class="tag">ChromaDB</span>
+            <span class="tag">Pinecone</span>
+            <span class="tag">HNSW</span>
+            <span class="tag">similarity search</span>
+          </div>
+        </div>
+        <div class="importance-badge critical">Critical</div>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-num">#09</div>
+        <div class="topic-body">
+          <div class="topic-name">LLMs — The Three-Stage Pipeline</div>
+          <div class="topic-from">Roadmap: Topic 25 — Month 4</div>
+          <div class="topic-why">Pre-training → SFT → RLHF. Understand GPT vs BERT vs LLaMA families. Know which model to pick for which task. Know why hallucination happens. This is the theoretical foundation that makes everything else make sense.</div>
+          <div class="topic-tags">
+            <span class="tag">GPT family</span>
+            <span class="tag">RLHF</span>
+            <span class="tag">model families</span>
+            <span class="tag">hallucination</span>
+          </div>
+        </div>
+        <div class="importance-badge critical">Critical</div>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-num">#10</div>
+        <div class="topic-body">
+          <div class="topic-name">Prompt Engineering</div>
+          <div class="topic-from">Roadmap: Topic 26 — Month 4</div>
+          <div class="topic-why">Chain-of-thought, few-shot, system prompts, output formatting. This is the fastest way to 10x your LLM app quality without touching the model. And it's a skill most developers wildly underestimate until they build their first production AI feature.</div>
+          <div class="topic-tags">
+            <span class="tag">CoT</span>
+            <span class="tag">few-shot</span>
+            <span class="tag">system prompts</span>
+            <span class="tag">output format</span>
+          </div>
+        </div>
+        <div class="importance-badge critical">Critical</div>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-num">#11</div>
+        <div class="topic-body">
+          <div class="topic-name">Cost Mathematics for LLMs</div>
+          <div class="topic-from">Roadmap: Topic 27 — Month 4</div>
+          <div class="topic-why">This is the skill that gets you promoted. Most devs build AI features with no idea what they cost at scale. $0.01/request × 1M users = $10K/month. Knowing how to estimate, optimize, and defend cost decisions makes you a senior engineer, not just a developer.</div>
+          <div class="topic-tags">
+            <span class="tag">token pricing</span>
+            <span class="tag">unit economics</span>
+            <span class="tag">cost optimization</span>
+          </div>
+        </div>
+        <div class="importance-badge critical">Critical</div>
+      </div>
+
+    </div>
+
+    <div class="project-block">
+      <div class="project-block-label">// Phase 2 Project</div>
+      <div class="project-item">
+        <div class="project-arrow">→</div>
+        <div>
+          <div class="project-name">Simple AI Chatbot API — FastAPI + OpenAI</div>
+          <div class="project-desc">A stateful conversation API with streaming responses. Use this to practice prompt engineering, token counting, and cost tracking. Dockerized + deployed on Render. ~1 week.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="salary-bar">
+      <div class="salary-label">After Phase 2 you become:</div>
+      <div class="salary-value" style="color: var(--accent2);">Python Dev who understands AI</div>
+      <div class="salary-arrow">→</div>
+      <div class="salary-value">₹12–18 LPA</div>
+      <div class="salary-label">(getting close — still don't switch)</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- PHASE 3 -->
+  <div class="phase p3">
+    <div class="phase-header">
+      <div class="phase-badge">Phase 3</div>
+      <div class="phase-title">LLM Engineering — The Money Skills</div>
+      <div class="phase-duration">Months 10–16</div>
+    </div>
+
+    <div class="topics-grid">
+
+      <div class="topic-card">
+        <div class="topic-num">#12</div>
+        <div class="topic-body">
+          <div class="topic-name">RAG — Retrieval Augmented Generation</div>
+          <div class="topic-from">Roadmap: Topic 28 — Month 4 (go deep here)</div>
+          <div class="topic-why">This is THE most in-demand AI engineering skill in 2025-26. Every company with internal documents wants this. Master the full pipeline: chunking → embedding → indexing → retrieval → re-ranking → generation → evaluation. This is your compression anchor for AI engineering.</div>
+          <div class="topic-tags">
+            <span class="tag">chunking</span>
+            <span class="tag">hybrid search</span>
+            <span class="tag">re-ranking</span>
+            <span class="tag">LangChain</span>
+            <span class="tag">eval metrics</span>
+          </div>
+        </div>
+        <div class="importance-badge critical">Critical ★</div>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-num">#13</div>
+        <div class="topic-body">
+          <div class="topic-name">Fine-tuning LLMs (LoRA)</div>
+          <div class="topic-from">Roadmap: Topic 29 — Month 4</div>
+          <div class="topic-why">You don't need to do this often — but you must understand when to fine-tune vs prompt. LoRA makes fine-tuning practical on a single GPU. Know the cost-benefit ladder: prompt → few-shot → fine-tune → pre-train. This shows depth in interviews.</div>
+          <div class="topic-tags">
+            <span class="tag">LoRA</span>
+            <span class="tag">HuggingFace</span>
+            <span class="tag">when to fine-tune</span>
+          </div>
+        </div>
+        <div class="importance-badge important">Important</div>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-num">#14</div>
+        <div class="topic-body">
+          <div class="topic-name">System Design for ML — Hybrid Architecture</div>
+          <div class="topic-from">Roadmap: Topics 33 + 34 — Month 5</div>
+          <div class="topic-why">Rules → Classical ML → LLM tiered routing. The engineer who can cut costs by 88% while maintaining quality gets promoted. This is business-level thinking expressed as technical architecture. Brings together everything you've learned.</div>
+          <div class="topic-tags">
+            <span class="tag">tiered routing</span>
+            <span class="tag">cost optimization</span>
+            <span class="tag">scalability</span>
+          </div>
+        </div>
+        <div class="importance-badge critical">Critical</div>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-num">#15</div>
+        <div class="topic-body">
+          <div class="topic-name">Caching + Fallback Chains</div>
+          <div class="topic-from">Roadmap: Topics 35 + 36 — Month 5</div>
+          <div class="topic-why">Semantic caching (not just exact match) can cut LLM costs by 40%. Fallback chains mean your AI app never shows a raw error to users. Both are immediately practical and show production-level thinking that most junior AI devs completely miss.</div>
+          <div class="topic-tags">
+            <span class="tag">semantic cache</span>
+            <span class="tag">circuit breaker</span>
+            <span class="tag">graceful degradation</span>
+          </div>
+        </div>
+        <div class="importance-badge important">Important</div>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-num">#16</div>
+        <div class="topic-body">
+          <div class="topic-name">API Design for ML Systems</div>
+          <div class="topic-from">Roadmap: Topic 38 — Month 5</div>
+          <div class="topic-why">Streaming endpoints, batch inference APIs, rate limiting for expensive models, versioning so you can upgrade models without breaking clients. This is FastAPI going pro. You already know the basics from Phase 1 — now you go deep.</div>
+          <div class="topic-tags">
+            <span class="tag">streaming</span>
+            <span class="tag">batch endpoints</span>
+            <span class="tag">rate limiting</span>
+            <span class="tag">versioning</span>
+          </div>
+        </div>
+        <div class="importance-badge critical">Critical</div>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-num">#17</div>
+        <div class="topic-body">
+          <div class="topic-name">Monitoring & Observability for AI</div>
+          <div class="topic-from">Roadmap: Topics 39 + 40 — Month 5</div>
+          <div class="topic-why">Model drift, latency percentiles (p95/p99 not just average), cost per request tracking. Without monitoring, your AI app is flying blind. Prometheus + Grafana basics + drift detection is what separates a toy project from a production system.</div>
+          <div class="topic-tags">
+            <span class="tag">Prometheus</span>
+            <span class="tag">drift detection</span>
+            <span class="tag">cost tracking</span>
+            <span class="tag">p95 latency</span>
+          </div>
+        </div>
+        <div class="importance-badge important">Important</div>
+      </div>
+
+    </div>
+
+    <div class="project-block">
+      <div class="project-block-label">// Phase 3 Projects — Career-Defining</div>
+      <div class="project-item">
+        <div class="project-arrow">→</div>
+        <div>
+          <div class="project-name">Document Q&A RAG System — FastAPI + LangChain + ChromaDB</div>
+          <div class="project-desc">Upload any PDF → ask questions about it → get accurate answers. Full pipeline: chunking, embedding, retrieval, re-ranking, generation. Add cost tracking. Deployed on AWS/Render. This is your hero project — put it front and center on your resume.</div>
+        </div>
+      </div>
+      <div class="project-item">
+        <div class="project-arrow">→</div>
+        <div>
+          <div class="project-name">AI Agent with Tool Use — FastAPI + OpenAI Function Calling</div>
+          <div class="project-desc">An agent that can search the web, run calculations, call external APIs. Shows you understand agentic patterns, not just chatbots. ~2 weeks. The second strongest project you can have as an AI engineer.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="salary-bar">
+      <div class="salary-label">After Phase 3 you become:</div>
+      <div class="salary-value" style="color: var(--accent3);">Junior AI Engineer (real)</div>
+      <div class="salary-arrow">→</div>
+      <div class="salary-value">₹18–28 LPA</div>
+      <div class="salary-label">(switch window opens here)</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- PHASE 4 -->
+  <div class="phase p4">
+    <div class="phase-header">
+      <div class="phase-badge">Phase 4</div>
+      <div class="phase-title">Portfolio + Switch Preparation</div>
+      <div class="phase-duration">Months 17–24</div>
+    </div>
+
+    <div class="topics-grid">
+
+      <div class="topic-card">
+        <div class="topic-num">#18</div>
+        <div class="topic-body">
+          <div class="topic-name">Experiment Tracking + CI/CD for ML</div>
+          <div class="topic-from">Roadmap: Topics 30 + 42 — Phase 2/3</div>
+          <div class="topic-why">MLflow for tracking experiments. GitHub Actions for automated testing and deployment. Every serious ML team uses these. Having them in your projects signals that you understand engineering discipline, not just model building.</div>
+          <div class="topic-tags">
+            <span class="tag">MLflow</span>
+            <span class="tag">GitHub Actions</span>
+            <span class="tag">automated testing</span>
+          </div>
+        </div>
+        <div class="importance-badge important">Important</div>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-num">#19</div>
+        <div class="topic-body">
+          <div class="topic-name">Model Interpretability (SHAP basics)</div>
+          <div class="topic-from">Roadmap: Topic 48 — Phase 3</div>
+          <div class="topic-why">Not for every role but comes up in interviews. More importantly: being able to explain WHY your model made a decision — in business language, not math — is a senior engineer skill that most candidates completely lack.</div>
+          <div class="topic-tags">
+            <span class="tag">SHAP</span>
+            <span class="tag">feature importance</span>
+            <span class="tag">stakeholder comms</span>
+          </div>
+        </div>
+        <div class="importance-badge important">Important</div>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-num">#20</div>
+        <div class="topic-body">
+          <div class="topic-name">System Design Interview Prep</div>
+          <div class="topic-from">Roadmap: Topics 33–38 revisited</div>
+          <div class="topic-why">Practice designing end-to-end AI systems under interview conditions. "Design a document search system for 10M documents." "Design a real-time fraud detection system." These are the actual questions at companies paying ₹20 LPA+. Practice articulting tradeoffs clearly.</div>
+          <div class="topic-tags">
+            <span class="tag">mock interviews</span>
+            <span class="tag">tradeoff articulation</span>
+            <span class="tag">cost estimation</span>
+          </div>
+        </div>
+        <div class="importance-badge critical">Critical</div>
+      </div>
+
+    </div>
+
+    <div class="project-block">
+      <div class="project-block-label">// Phase 4 Actions</div>
+      <div class="project-item">
+        <div class="project-arrow">→</div>
+        <div>
+          <div class="project-name">Polish GitHub + Write 3–5 LinkedIn posts about what you built</div>
+          <div class="project-desc">One post per major project. Show the problem, your approach, a surprising result. This gets you inbound recruiter messages passively.</div>
+        </div>
+      </div>
+      <div class="project-item">
+        <div class="project-arrow">→</div>
+        <div>
+          <div class="project-name">Apply to AI-first startups and remote-first product companies</div>
+          <div class="project-desc">Target companies like Sarvam AI, Krutrim, Zoho, Razorpay, and global remote roles on Wellfound/LinkedIn. Your portfolio + 2 years Django experience + AI skills = strong profile.</div>
+        </div>
+      </div>
+      <div class="project-item">
+        <div class="project-arrow">→</div>
+        <div>
+          <div class="project-name">Continue MERN freelancing on Upwork for side income</div>
+          <div class="project-desc">₹30–60K/month on the side while building your main track. Don't stop this — it funds your learning and builds confidence.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="salary-bar">
+      <div class="salary-label">After Phase 4 target:</div>
+      <div class="salary-value" style="color: var(--accent5);">AI Engineer at product company</div>
+      <div class="salary-arrow">→</div>
+      <div class="salary-value">₹20–35 LPA</div>
+      <div class="salary-label">+ freelance side income</div>
+    </div>
+  </div>
+
+  <!-- Summary -->
+  <div class="summary">
+    <div class="summary-title">// roadmap_summary.json</div>
+    <div class="summary-grid">
+      <div class="summary-stat">
+        <div class="stat-label">Topics selected</div>
+        <div class="stat-value" style="color: var(--accent1);">20</div>
+        <div class="stat-sub">of 54 in the original doc</div>
+      </div>
+      <div class="summary-stat">
+        <div class="stat-label">Timeline</div>
+        <div class="stat-value" style="color: var(--accent2);">24 mo</div>
+        <div class="stat-sub">to switch-ready</div>
+      </div>
+      <div class="summary-stat">
+        <div class="stat-label">Current CTC</div>
+        <div class="stat-value" style="color: var(--accent3);">7.5L</div>
+        <div class="stat-sub">₹ per annum</div>
+      </div>
+      <div class="summary-stat">
+        <div class="stat-label">Target CTC</div>
+        <div class="stat-value" style="color: var(--accent5);">20–35L</div>
+        <div class="stat-sub">₹ per annum</div>
+      </div>
+      <div class="summary-stat">
+        <div class="stat-label">Hero skill</div>
+        <div class="stat-value" style="color: var(--accent1); font-size: 14px;">RAG</div>
+        <div class="stat-sub">most in-demand AI skill</div>
+      </div>
+      <div class="summary-stat">
+        <div class="stat-label">Core stack</div>
+        <div class="stat-value" style="color: var(--accent2); font-size: 12px;">FastAPI</div>
+        <div class="stat-sub">+ LangChain + Docker</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footnote -->
+  <div class="footnote">
+    <span>Important:</span> Topics skipped from the original 54 (NumPy, Pandas, classical ML, deep learning from scratch, CNNs, RNNs, full MLOps) are NOT useless — they make you a complete ML engineer.
+    But for your goal of max pay in 2 years, they're not on the critical path. Learn them opportunistically — when a project needs it, when an interview asks, when you have spare time.
+    The 20 topics above are your critical path. Everything else is bonus.
+    <br><br>
+    <span>Amdocs advantage:</span> You are doing Django → Python work every day. That's 8 hours of unconscious Python practice on top of your deliberate learning. Lean into it.
+    When you migrate PHP to Django, think about how you'd expose those endpoints as a FastAPI service. You're building context faster than you think.
+  </div>
+
+</div>
+</body>
+</html>
